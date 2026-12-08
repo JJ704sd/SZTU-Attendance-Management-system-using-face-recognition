@@ -14,28 +14,28 @@
 
 docs-sync 任务触达 41 文件, +1698/-327 行:
 
-- **新增 .docx (2)**: `docs/202400502133-陈佳豪-{orig,v1-revised}.docx`
+- **新增 .docx (2)**: `docs/course-report-{orig,v1-revised}.docx`
 - **新增 audit 报告 (5)**: `docs/audit/round16/{code-arch-security,tests-coverage,ui-qt-modern,findings,docs-sync}.md`
 - **数字同步 (15)**: README.md / 快速验证.md / docs/HANDOFF.md / docs/CHECKLIST_FOR_REVIEWER.md / docs/TESTING_CHECKLIST.md / docs/TEAM_SETUP.md / docs/W14-defense-outline.md / docs/SIGNIN_METHODS.md / docs/DATABASE.md / docs/答辩Q&A.md / docs/答辩高频QA.md / submission/01-05 / 课程提交物清单.md
 - **跨任务覆盖 (19)**: src/dao/base.py + src/dao/course_dao.py + src/services/{report_service,signin_web}.py + src/ui/{admin,student,teacher}_window.py + src/ui/widgets/qr_scan_widget.py + src/utils/{charts,report_dto}.py + 7 test_*.py (R16 联审触发)
 
 ---
 
-## 2. .docx 入库详情 (commit 24b230e)
+## 2. 当前公开 .docx 文件（已隐去学号）
 
 | 文件 | 大小 | SHA256 |
 |---|---|---|
-| `docs/202400502133-陈佳豪-orig.docx` | 58093 bytes | `1d198b4f3d731d2f97bcddf2784cb767eae360abe13ff4016e23b43105b92d4b` |
-| `docs/202400502133-陈佳豪-v1-revised.docx` | 59910 bytes | `159856209a2a65ba38063d1b2b581fbee6e95ecca9ef107f931b395b174ddfd7` |
+| `docs/course-report-orig.docx` | 58094 bytes | `14eec857be828bce79a79f5af5fa36889c4898dad8af3552cb8b477b262fe2ef` |
+| `docs/course-report-v1-revised.docx` | 59908 bytes | `20ba05587dc921d5d82f354004cc03679f86198bc31e3b38e4a42dfacea3256f` |
 
 **源备份**: `backups/report-2026-06-17/` (gitignored, 没动)
 
 **`.gitignore` 精神冲突** ⚠️:
-- `.gitignore` lines 14-17 显式排除 4 个老名字
-- 新名字 (`-orig` / `-v1-revised`) bypass 精确匹配 (`git check-ignore` exit 1)
+- `.gitignore` 使用不含个人学号的模式排除原先的本地个人稿。
+- 已脱敏、使用中性文件名的两份报告仍保留在仓库。
 - 但命中"组员个人报告草稿（不入仓）"精神
 - **R16 决策**: 用户 task 显式要求入库, 决策权在主仓 owner
-- **回滚方法**: `git revert 24b230e` 或加强 .gitignore 显式排除新名字
+- 表中大小及哈希对应当前脱敏文件；旧提交未改写。
 
 ---
 
@@ -151,7 +151,7 @@ docs-sync 任务触达 41 文件, +1698/-327 行:
 ## 8. 验收清单 (verifier 跑这个)
 
 ```bash
-cd D:\Attendance-Management-system-using-face-recognition\.worktrees\r16
+# 在仓库根目录运行以下命令
 
 # 1. 公式化 commit 表述验证 (用户要求)
 grep -rE '\b10[0-9]\b.*commit' docs/ submission/ README.md

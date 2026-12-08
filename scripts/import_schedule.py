@@ -39,7 +39,7 @@ from src.models.course_teacher import CourseTeacher
 from src.utils.crypto import hash_password
 
 WEEKDAY_NAMES = ["", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
-DEFAULT_STUDENT_ID = "202400502133"
+DEMO_STUDENT_USERNAME = "demo_student"
 DEFAULT_PASSWORD = "123456"
 
 
@@ -235,9 +235,9 @@ def dry_run_report(xls_path: str):
     # --- 学生 + 选课 ---
     print(f"### 选课 (把学生 demo_student 加到 {len(courses)} 门课)")
     with session_scope() as s:
-        student = s.query(User).filter(User.student_id == DEFAULT_STUDENT_ID).first()
+        student = s.query(User).filter(User.username == DEMO_STUDENT_USERNAME, User.role == "student").first()
         if not student:
-            print(f"  [❌ 学生学号 {DEFAULT_STUDENT_ID} 不存在, 无法 enroll]")
+            print(f"  [❌ 演示学生账号 {DEMO_STUDENT_USERNAME} 不存在, 无法 enroll]")
         else:
             print(f"  学生: id={student.id} username={student.username} name={student.real_name}")
             for i, name in enumerate(courses.keys(), 1):
@@ -362,9 +362,9 @@ def apply_import(xls_path: str):
         print()
 
         # 选课
-        student = s.query(User).filter(User.student_id == DEFAULT_STUDENT_ID).first()
+        student = s.query(User).filter(User.username == DEMO_STUDENT_USERNAME, User.role == "student").first()
         if not student:
-            print(f"  [❌ 学生学号 {DEFAULT_STUDENT_ID} 不存在, 跳过 enroll]")
+            print(f"  [❌ 演示学生账号 {DEMO_STUDENT_USERNAME} 不存在, 跳过 enroll]")
         else:
             for name, cid in course_id_map.items():
                 existing = s.query(CourseEnrollment).filter(

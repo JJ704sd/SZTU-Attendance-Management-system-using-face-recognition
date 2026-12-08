@@ -224,7 +224,7 @@ $ git status -sb
 | 删测试 | 1 | `tests/test_styles.py` (80 行冗余) |
 | 改源码 | 9 | `src/dao/{base,course_dao}.py` + `src/services/{report_service,signin_web}.py` + `src/ui/{admin,student,teacher}_window.py` + `src/ui/widgets/qr_scan_widget.py` + `src/utils/charts.py` |
 | 改测试 | 5 | `tests/test_{attendance_service,leave_service,task_signin_code_dao,qr_scan_widget,ui_smoke_modern,signin_web}.py` |
-| 新 docx | 2 | `docs/202400502133-陈佳豪-{orig,v1-revised}.docx` |
+| 新 docx | 2 | `docs/course-report-{orig,v1-revised}.docx` |
 | 新 audit 报告 | 5 | `docs/audit/round16/{code-arch-security,ui-qt-modern,tests-coverage,docs-sync,findings}.md` |
 | 改 docs | 13 | `README.md` + 9 docs/*.md + 5 submission/*.md + 1 快速验证.md + `R16_DOCS_SYNC_MANUAL_RETRY.md` |
 

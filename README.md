@@ -53,7 +53,7 @@ kill_all_python.bat   # 清干净再双击 start.bat
 ```
 
 **演示账号**：
-- 学生：`test001 / 123456`（如被 W4 防爆破锁定,演示前清 `login_attempt` 表）或 `demo_student / 123456`（W14+ 多端登录演示用，student_id=`202400502133`）
+- 学生：`test001 / 123456`（如被 W4 防爆破锁定,演示前清 `login_attempt` 表）或 `demo_student / 123456`（W14+ 多端登录演示用；课表导入按演示用户名匹配，不需要真实学号）
 - 教师：`teacher01 / 123456`（基础）或 `teacher001 / 123456`（W13+ / W14+ 演示用，已挂 BME201 + 两个 open task）
 
 详见 [`快速验证.md`](快速验证.md) 或 [`docs/TEAM_SETUP.md`](docs/TEAM_SETUP.md)。

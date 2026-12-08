@@ -65,8 +65,7 @@ EXCLUDE_FILES = {
     ".env.*.local",
     # 课程要求 PDF + 个人报告草稿
     "2025-2026-2+数据库原理+课程设计要求.pdf",
-    "docs/202400502133-陈佳豪.pdf",
-    "docs/202400502133-陈佳豪.docx",
+    # docs 下只接收 .md / .sql，个人 PDF 和 DOCX 不进入交付包。
     # 一次性审计产物
     ".cleanup_audit_20260607-215442.json",
     # 日志
@@ -238,8 +237,6 @@ def main() -> int:
     must_not_have = [
         ".env",
         "2025-2026-2+数据库原理+课程设计要求.pdf",
-        "docs/202400502133-陈佳豪.pdf",
-        "docs/202400502133-陈佳豪.docx",
     ]
     # 目录类的 must_not_have: 检查是否有该前缀路径下的任何文件
     must_not_have_dirs = [
@@ -255,12 +252,13 @@ def main() -> int:
     for m in must_not_have_dirs:
         if any(n.startswith(m) for n in names):
             leaked.append(m)
+    leaked.extend(n for n in sorted(names) if n.startswith("docs/") and Path(n).suffix.lower() not in {".md", ".sql"})
     if leaked:
         print(f"FAIL: 不应包含的文件被泄露:")
         for m in leaked:
             print(f"  - {m}")
         return 1
-    print(f"  ✓ 7 个必排除项全部未泄露")
+    print("  ✓ 必排除项及 docs/ 白名单校验通过")
 
     # ====================================================
     # Done
